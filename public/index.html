@@ -4,202 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venky's hub · Free games to play with friends</title>
-<meta name="description" content="Free multiplayer games to play with friends in your browser. No sign-up: pick a game, share the room, play.">
-<meta name="theme-color" content="#1b1033">
+<meta name="description" content="Free multiplayer games to play with friends in your browser. No sign-up: pick a game, share the room code, play.">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Venky's hub">
-<meta property="og:description" content="Free multiplayer games to play with friends. No sign-up.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a59'/%3E%3Cpath d='M20 22l12 22 12-22' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:description" content="Free multiplayer games to play with friends. No sign-up. Any device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M20 22l12 22 12-22' stroke='%23ff4f7b' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #1b1033;
-    --ink: #fff7f0;
-    --muted: #c9bedf;
-    --card: #261845;
-    --line: rgba(255,255,255,.09);
-    --accent: #ff7a59;
-    --radius: 22px;
-    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --bg: #000; --tile: #161617; --tile2: #1d1d1f; --ink: #f5f5f7; --gray: #86868b; --link: #2997ff;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    font-family: "Inter", -apple-system, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0; color: var(--ink); background: var(--bg); line-height: 1.5;
-    background-image:
-      radial-gradient(60rem 40rem at 85% -10%, rgba(255,122,89,.22), transparent 60%),
-      radial-gradient(50rem 40rem at -10% 20%, rgba(124,92,255,.25), transparent 60%);
-    background-attachment: fixed;
-    min-height: 100vh;
-  }
-  a { color: inherit; }
-  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  body { margin: 0; background: var(--bg); color: var(--ink); letter-spacing: -.011em; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-  header { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 0; }
-  .logo { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: -.01em; }
-  .logo svg { width: 36px; height: 36px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: .45rem; border: 0; cursor: pointer;
-    font: inherit; font-weight: 700; text-decoration: none; border-radius: 999px;
-    padding: .7rem 1.25rem; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-  }
-  .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid var(--line); }
-  .btn-ghost:hover { background: rgba(255,255,255,.14); }
-  .btn-main { background: var(--accent); color: #2a0f06; box-shadow: 0 8px 24px -8px rgba(255,122,89,.7); }
-  .btn-main:hover { transform: translateY(-2px); }
+  /* Translucent top bar */
+  nav { position: sticky; top: 0; z-index: 10; height: 48px; display: flex; align-items: center; justify-content: center; gap: 2.2rem;
+    background: rgba(22,22,23,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.06); font-size: .78rem; }
+  nav a { color: #d2d2d7; transition: color .2s; }
+  nav a:hover { color: #fff; text-decoration: none; }
+  nav .brand { font-weight: 700; color: #fff; font-size: .9rem; }
 
-  .hero { padding: 3.5rem 0 2.5rem; max-width: 46rem; }
-  .eyebrow { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--accent); background: rgba(255,122,89,.12); padding: .3rem .8rem; border-radius: 999px; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin: 1rem 0; font-weight: 800; }
-  h1 em { font-style: normal; background: linear-gradient(90deg, #ffb36b, #ff7a59 40%, #c77dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin: 0 0 1.8rem; }
-  .steps { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; padding: 0; margin: 0; list-style: none; color: var(--muted); font-size: .95rem; }
-  .steps b { color: var(--ink); }
+  .btn { display: inline-block; background: #0071e3; color: #fff; border-radius: 980px; padding: .7rem 1.4rem; font-weight: 500; font-size: 1.05rem; transition: background .2s, transform .2s; }
+  .btn:hover { background: #0077ed; text-decoration: none; transform: scale(1.03); }
+  .more::after { content: " ›"; }
+  .ctas { display: flex; gap: 1.6rem; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 1.15rem; }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; padding: 1rem 0 3rem; }
-  .game {
-    --c1: #7c5cff; --c2: #c77dff;
-    position: relative; display: flex; flex-direction: column; text-decoration: none;
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-  }
-  a.game:hover, a.game:focus-visible { transform: translateY(-5px); border-color: rgba(255,255,255,.22); box-shadow: 0 24px 48px -20px var(--c1); }
-  .game.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
-  .art {
-    position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--c1), var(--c2)); overflow: hidden;
-  }
-  .featured .art { aspect-ratio: auto; min-height: 260px; }
-  .art::before, .art::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.14); }
-  .art::before { width: 60%; aspect-ratio: 1; top: -25%; right: -12%; }
-  .art::after { width: 35%; aspect-ratio: 1; bottom: -18%; left: -6%; background: rgba(0,0,0,.12); }
-  .art svg { position: relative; z-index: 1; width: 34%; max-width: 140px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); transition: transform .3s ease; }
-  a.game:hover .art svg { transform: scale(1.08) rotate(-4deg); }
-  .body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-  .featured .body { padding: 2rem 2.2rem; justify-content: center; }
-  .game h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
-  .featured h2 { font-size: 2rem; }
-  .game p { margin: 0; color: var(--muted); }
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
-  .tag { font-size: .78rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--muted); }
-  .play { margin-top: auto; padding-top: .9rem; display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
-  .play .go { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; transition: transform .2s ease; }
-  a.game:hover .go { transform: translateX(4px); }
-  .soon { opacity: .72; }
-  .soon .play { color: var(--muted); font-weight: 700; }
-  .badge { position: absolute; top: 1rem; left: 1rem; z-index: 2; font-size: .78rem; font-weight: 800; padding: .3rem .7rem; border-radius: 999px; background: rgba(20,10,40,.55); backdrop-filter: blur(6px); color: #fff; }
+  /* Hero */
+  .hero { min-height: calc(100vh - 48px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 1.25rem; position: relative; overflow: hidden; }
+  .hero h1 { font-size: clamp(3.2rem, 11vw, 8rem); font-weight: 800; letter-spacing: -.05em; line-height: .95; margin: 0; }
+  .hero h1 span { background: linear-gradient(90deg, #ff9f43, #ff4f7b 35%, #a259ff 70%, #2997ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 600; color: var(--gray); margin: 1.2rem 0 2.2rem; letter-spacing: -.02em; }
+  .hero .glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; z-index: -1; top: 55%; left: 50%; translate: -50% -50%;
+    background: radial-gradient(closest-side, rgba(162,89,255,.22), rgba(255,79,123,.12) 50%, transparent); }
+  .hero .scroll-hint { position: absolute; bottom: 2rem; color: var(--gray); font-size: .85rem; }
+  .intro > * { opacity: 0; transform: translateY(24px); animation: rise 1.1s var(--ease) forwards; }
+  .intro > :nth-child(2) { animation-delay: .15s; } .intro > :nth-child(3) { animation-delay: .3s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
 
-  .support {
-    display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
-    background: linear-gradient(120deg, rgba(255,122,89,.16), rgba(124,92,255,.16));
-    border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 2.2rem; margin-bottom: 3rem;
-  }
-  .support h2 { margin: 0 0 .3rem; font-size: 1.5rem; }
-  .support p { margin: 0; color: var(--muted); }
+  /* Full-width featured section */
+  .feature { text-align: center; padding: 7rem 1.25rem 0; overflow: hidden; background: linear-gradient(#000, #0b0508 60%, #000); }
+  .eyebrow { font-size: 1.3rem; font-weight: 600; color: #ff8a5c; margin: 0 0 .4rem; }
+  .feature h2 { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin: 0; }
+  .feature .sub { font-size: clamp(1.2rem, 2.4vw, 1.75rem); color: var(--gray); font-weight: 500; margin: 1rem auto 1.8rem; max-width: 40rem; letter-spacing: -.015em; }
+  .stage { position: relative; height: clamp(320px, 55vw, 620px); margin-top: 3rem; display: grid; place-items: center; }
+  .stage .orb { position: absolute; width: min(900px, 120vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,120,70,.55), rgba(255,79,123,.25) 45%, transparent 70%); }
+  .stage .hero-art { position: relative; font-size: clamp(9rem, 26vw, 20rem); will-change: transform; filter: drop-shadow(0 40px 60px rgba(0,0,0,.6)); }
+  .stats { display: flex; justify-content: center; gap: clamp(2rem, 8vw, 7rem); padding: 3rem 1.25rem 6rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; background: linear-gradient(180deg, #fff, #9a9aa0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { color: var(--gray); font-weight: 500; }
 
-  footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  /* Tile grid */
+  .tiles-head { text-align: center; padding: 6rem 1.25rem 2.5rem; }
+  .tiles-head h2 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; letter-spacing: -.04em; margin: 0; }
+  .tiles-head p { color: var(--gray); font-size: 1.3rem; font-weight: 500; margin: .6rem 0 0; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 12px 12px; max-width: 1440px; margin: 0 auto; }
+  .tile { position: relative; background: var(--tile); border-radius: 28px; overflow: hidden; text-align: center; padding: 3.2rem 1.5rem 0; min-height: 560px; display: flex; flex-direction: column; align-items: center; }
+  .tile h3 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -.035em; margin: 0; line-height: 1.05; }
+  .tile .tagline { color: var(--gray); font-size: 1.2rem; font-weight: 500; margin: .5rem 0 1rem; max-width: 26rem; }
+  .tile .ctas { font-size: 1.05rem; }
+  .tile .soon { color: var(--gray); font-size: .95rem; border: 1px solid #424245; border-radius: 980px; padding: .35rem .9rem; }
+  .tile .art { margin-top: auto; position: relative; width: 100%; height: 280px; display: grid; place-items: center; }
+  .tile .art::before { content: ""; position: absolute; width: 380px; aspect-ratio: 1; border-radius: 50%; bottom: -170px; background: radial-gradient(closest-side, var(--c1), transparent 70%); opacity: .55; transition: opacity .6s var(--ease), transform .8s var(--ease); }
+  .tile .art i { position: relative; font-style: normal; font-size: 8.5rem; transition: transform .8s var(--ease); filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); }
+  .tile:hover .art i { transform: translateY(-10px) scale(1.06); }
+  .tile:hover .art::before { opacity: .8; transform: scale(1.1); }
 
-  a:focus-visible, button:focus-visible { outline: 3px solid #ffd2c4; outline-offset: 3px; }
+  /* Support strip */
+  .support { text-align: center; padding: 7rem 1.25rem; }
+  .support h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -.04em; margin: 0 0 .6rem; }
+  .support p { color: var(--gray); font-size: 1.25rem; font-weight: 500; margin: 0 0 1.8rem; }
+
+  footer { background: var(--tile); color: var(--gray); font-size: .78rem; padding: 1.4rem 1.25rem 2rem; }
+  footer div { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid #424245; padding-top: 1rem; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(48px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .tiles .reveal:nth-child(even) { transition-delay: .12s; }
+
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
   @media (max-width: 760px) {
-    .game.featured { grid-template-columns: 1fr; }
-    .featured .art { min-height: 0; aspect-ratio: 16 / 9; }
-    .featured .body { padding: 1.25rem 1.4rem 1.4rem; }
-    .featured h2 { font-size: 1.5rem; }
-    .grid { grid-template-columns: 1fr; }
-    .support { grid-template-columns: 1fr; }
-    .hero { padding-top: 2rem; }
+    .tiles { grid-template-columns: 1fr; }
+    .tile { min-height: 480px; }
+    nav { gap: 1.2rem; }
+    nav .opt { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    html { scroll-behavior: auto; }
+    .reveal, .intro > * { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+    .hero-art { transform: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="logo" href="./" aria-label="Venky's hub, home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff7a59"/><path d="M20 22l12 22 12-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Venky's hub
-    </a>
-    <a class="btn btn-ghost" href="#games">All games</a>
-  </header>
+<nav aria-label="Main">
+  <a class="brand" href="#top">Venky's hub</a>
+  <a href="#treasure">Treasure Hunt</a>
+  <a href="#games">Games</a>
+  <a class="opt" id="support-nav" href="#support" hidden>Support</a>
+</nav>
 
-  <section class="hero">
-    <span class="eyebrow">Free · No sign-up · Play in your browser</span>
-    <h1>Games to play <em>with your friends</em>, right now.</h1>
-    <p class="lead">Pick a game, share the room code, and you're playing in seconds. Works on phones and laptops.</p>
-    <ol class="steps">
-      <li><b>1.</b> Pick a game</li>
-      <li><b>2.</b> Share the room</li>
-      <li><b>3.</b> Play together</li>
-    </ol>
-  </section>
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="intro">
+    <h1>Play. <span>Together.</span></h1>
+    <p>Free games for friends. No sign-up. Any device.</p>
+    <div class="ctas"><a class="btn" href="#games">Choose a game</a><a class="more" href="#treasure">See what's popular</a></div>
+  </div>
+  <span class="scroll-hint" aria-hidden="true">Scroll ↓</span>
+</header>
 
-  <main id="games" class="grid" aria-label="Games"></main>
+<section class="feature" id="treasure"></section>
 
-  <section class="support" id="support" hidden>
-    <div>
-      <h2>Enjoying the games?</h2>
-      <p>Everything here is free. A small tip keeps the servers running and new games coming.</p>
-    </div>
-    <a class="btn btn-main" id="support-link" href="#" target="_blank" rel="noopener">♥ Support the hub</a>
-  </section>
+<section id="games">
+  <div class="tiles-head reveal"><h2>More games. More nights.</h2><p>Pick one, share the room code, start playing.</p></div>
+  <div class="tiles" id="tiles"></div>
+</section>
 
-  <footer>
-    <span>© <span id="year"></span> Venky's hub</span>
-    <span>Made for game nights with friends.</span>
-  </footer>
-</div>
+<section class="support reveal" id="support" hidden>
+  <h2>Keep the games free.</h2>
+  <p>Everything here is free to play. A small tip helps keep it that way.</p>
+  <a class="btn" id="support-link" href="#" target="_blank" rel="noopener">Support the hub</a>
+</section>
+
+<footer><div><span>© Venky's hub</span><span>Made for game nights with friends.</span></div></footer>
 
 <script>
-  // Edit here: set url when a game goes live; an empty url shows "Coming soon".
-  const SUPPORT_URL = ""; // Ko-fi or Buy Me a Coffee link; the support box stays hidden until set
-  const GAMES = [
-    { name: "Treasure Hunt", url: "https://treasurehuntgame.online", featured: true,
-      text: "Team up, crack the clues and race other teams through 3D scenes. Built for big groups.",
-      tags: ["Teams", "30–100+ players", "3D"], c1: "#ff8a3d", c2: "#ff4f7b", icon: "map" },
-    { name: "Last Card", url: "",
-      text: "Match colours and numbers, play your action cards, and be the first to empty your hand.",
-      tags: ["Cards", "2–15 players"], c1: "#ff4f7b", c2: "#ffb03b", icon: "cards" },
-    { name: "Bingo", url: "",
-      text: "Classic bingo with friends. Mark your numbers and shout first.",
-      tags: ["Quick rounds", "Friend groups"], c1: "#2fbf9b", c2: "#3a8dff", icon: "grid" },
-    { name: "Name Place Animal Thing", url: "",
-      text: "One letter, a ticking clock. Fill every column before your friends do.",
-      tags: ["Words", "Any group size"], c1: "#7c5cff", c2: "#3ac7ff", icon: "pencil" },
-    { name: "Mafia", url: "",
-      text: "Find the mafia before they find you. Bluff, vote and survive the night.",
-      tags: ["Social deduction", "Friend groups"], c1: "#5b2a86", c2: "#d13a5a", icon: "mask" },
-  ];
+// Edit here: set url when a game goes live; an empty url shows "Coming soon".
+const GAMES = [
+  { name: "Treasure Hunt", url: "https://treasurehuntgame.online", featured: true, emoji: "🗺️",
+    text: "Team up, crack the clues and race other teams through 3D scenes.",
+    tags: ["Teams", "30–100+ players"], c1: "#ff8a3d", c2: "#ff4f7b" },
+  { name: "Last Card", url: "", emoji: "🃏",
+    text: "Match colours and numbers and be the first to empty your hand.",
+    tags: ["Cards", "2–15 players"], c1: "#ff4f7b", c2: "#ffb03b" },
+  { name: "Bingo", url: "", emoji: "🎯",
+    text: "Classic bingo with friends. Mark your numbers and shout first.",
+    tags: ["Quick rounds"], c1: "#14b89a", c2: "#3a8dff" },
+  { name: "Name Place Animal Thing", url: "", emoji: "✏️",
+    text: "One letter, a ticking clock. Fill every column first.",
+    tags: ["Words", "Any group"], c1: "#7c5cff", c2: "#3ac7ff" },
+  { name: "Mafia", url: "", emoji: "🎭",
+    text: "Find the mafia before they find you. Bluff, vote, survive.",
+    tags: ["Social deduction"], c1: "#6a2c9c", c2: "#e0405f" },
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Ko-fi or Buy Me a Coffee link; the support section stays hidden until set.
+const SUPPORT_URL = "";
 
-  const ICONS = {
-    map: '<path d="M8 14l14-6 20 6 14-6v42l-14 6-20-6-14 6z" fill="#fff"/><path d="M22 8v42M42 14v42" stroke="#0003" stroke-width="3"/><path d="M28 30l8 8m0-8l-8 8" stroke="#ff4f7b" stroke-width="4" stroke-linecap="round"/>',
-    cards: '<rect x="8" y="14" width="26" height="38" rx="5" fill="#fff" transform="rotate(-12 21 33)"/><rect x="28" y="10" width="26" height="38" rx="5" fill="#fff" transform="rotate(10 41 29)"/><circle cx="41" cy="29" r="7" fill="#ff4f7b" transform="rotate(10 41 29)"/>',
-    grid: '<rect x="8" y="8" width="48" height="48" rx="8" fill="#fff"/><g fill="#2fbf9b"><circle cx="20" cy="20" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="44" cy="44" r="5"/></g><g fill="#0002"><circle cx="44" cy="20" r="4"/><circle cx="20" cy="44" r="4"/><circle cx="32" cy="20" r="4"/><circle cx="44" cy="32" r="4"/></g>',
-    pencil: '<rect x="10" y="10" width="36" height="44" rx="6" fill="#fff"/><path d="M17 22h22M17 31h22M17 40h14" stroke="#0002" stroke-width="3" stroke-linecap="round"/><path d="M38 50l16-16 5 5-16 16-7 2z" fill="#ffd166"/>',
-    mask: '<path d="M8 22c8-6 40-6 48 0 0 18-10 30-24 30S8 40 8 22z" fill="#fff"/><path d="M18 28c3-3 8-3 10 1-3 3-7 3-10-1zm28 0c-3-3-8-3-10 1 3 3 7 3 10-1z" fill="#5b2a86"/><path d="M26 42c4 2 8 2 12 0" stroke="#d13a5a" stroke-width="3" stroke-linecap="round" fill="none"/>',
-  };
+  const feat = GAMES.find(g => g.featured), rest = GAMES.filter(g => !g.featured);
 
-  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("games").innerHTML = GAMES.map(g => {
-    const live = Boolean(g.url);
-    const tag = live ? `a href="${esc(g.url)}"` : `article aria-disabled="true"`;
-    const end = live ? "a" : "article";
-    return `<${tag} class="game${g.featured ? " featured" : ""}${live ? "" : " soon"}" style="--c1:${g.c1};--c2:${g.c2}">
-      <div class="art">${g.featured && live ? '<span class="badge">★ Most played</span>' : ""}
-        <svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[g.icon]}</svg></div>
-      <div class="body">
-        <h2>${esc(g.name)}</h2>
-        <p>${esc(g.text)}</p>
-        <div class="tags">${g.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        <div class="play">${live ? 'Play now <span class="go" aria-hidden="true">→</span>' : "Coming soon"}</div>
-      </div></${end}>`;
-  }).join("");
+  document.getElementById("treasure").innerHTML = `
+    <div class="reveal">
+      <p class="eyebrow">Most played</p>
+      <h2>${esc(feat.name)}</h2>
+      <p class="sub">${esc(feat.text)} Built for big groups: ${esc(feat.tags[1])}.</p>
+      <div class="ctas"><a class="btn" href="${esc(feat.url)}">Play now</a><a class="more" href="${esc(feat.url)}">Learn more</a></div>
+    </div>
+    <div class="stage" aria-hidden="true"><div class="orb"></div><div class="hero-art" id="heroArt">${feat.emoji}</div></div>
+    <div class="stats">
+      <div class="stat reveal"><b>100+</b><span>players in one game</span></div>
+      <div class="stat reveal"><b>₹0</b><span>to play, always</span></div>
+      <div class="stat reveal"><b>0</b><span>sign-ups needed</span></div>
+    </div>`;
+
+  document.getElementById("tiles").innerHTML = rest.map(g => `
+    <article class="tile reveal" style="--c1:${g.c1}">
+      <h3>${esc(g.name)}</h3>
+      <p class="tagline">${esc(g.text)}</p>
+      <div class="ctas">${g.url
+        ? `<a class="btn" href="${esc(g.url)}">Play</a><a class="more" href="${esc(g.url)}">Learn more</a>`
+        : `<span class="soon">Coming soon</span>`}</div>
+      <div class="art" aria-hidden="true"><i>${g.emoji}</i></div>
+    </article>`).join("");
 
   if (SUPPORT_URL) {
     document.getElementById("support-link").href = SUPPORT_URL;
-    document.getElementById("support").hidden = false;
+    document.getElementById("support").hidden = document.getElementById("support-nav").hidden = false;
   }
-  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Fade-and-rise each block as it scrolls into view.
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Featured art grows and lifts as you scroll through its section.
+  const art = document.getElementById("heroArt"), stage = art.parentElement;
+  if (!reduce) {
+    let ticking = false;
+    const update = () => {
+      const r = stage.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      art.style.transform = `translateY(${(0.5 - p) * 120}px) scale(${0.7 + p * 0.5}) rotate(${(p - 0.5) * -14}deg)`;
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
 </script>
 </body>
 </html>
