@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venky's hub · Free games to play with friends</title>
+<meta name="description" content="Free multiplayer games to play with friends in your browser. No sign-up: pick a game, share the room, play.">
+<meta name="theme-color" content="#1b1033">
+<meta property="og:title" content="Venky's hub">
+<meta property="og:description" content="Free multiplayer games to play with friends. No sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a59'/%3E%3Cpath d='M20 22l12 22 12-22' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #1b1033;
+    --ink: #fff7f0;
+    --muted: #c9bedf;
+    --card: #261845;
+    --line: rgba(255,255,255,.09);
+    --accent: #ff7a59;
+    --radius: 22px;
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg); line-height: 1.5;
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(255,122,89,.22), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 20%, rgba(124,92,255,.25), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 0; }
+  .logo { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: -.01em; }
+  .logo svg { width: 36px; height: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .45rem; border: 0; cursor: pointer;
+    font: inherit; font-weight: 700; text-decoration: none; border-radius: 999px;
+    padding: .7rem 1.25rem; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid var(--line); }
+  .btn-ghost:hover { background: rgba(255,255,255,.14); }
+  .btn-main { background: var(--accent); color: #2a0f06; box-shadow: 0 8px 24px -8px rgba(255,122,89,.7); }
+  .btn-main:hover { transform: translateY(-2px); }
+
+  .hero { padding: 3.5rem 0 2.5rem; max-width: 46rem; }
+  .eyebrow { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--accent); background: rgba(255,122,89,.12); padding: .3rem .8rem; border-radius: 999px; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin: 1rem 0; font-weight: 800; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #ffb36b, #ff7a59 40%, #c77dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin: 0 0 1.8rem; }
+  .steps { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; padding: 0; margin: 0; list-style: none; color: var(--muted); font-size: .95rem; }
+  .steps b { color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; padding: 1rem 0 3rem; }
+  .game {
+    --c1: #7c5cff; --c2: #c77dff;
+    position: relative; display: flex; flex-direction: column; text-decoration: none;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  a.game:hover, a.game:focus-visible { transform: translateY(-5px); border-color: rgba(255,255,255,.22); box-shadow: 0 24px 48px -20px var(--c1); }
+  .game.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .art {
+    position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--c1), var(--c2)); overflow: hidden;
+  }
+  .featured .art { aspect-ratio: auto; min-height: 260px; }
+  .art::before, .art::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.14); }
+  .art::before { width: 60%; aspect-ratio: 1; top: -25%; right: -12%; }
+  .art::after { width: 35%; aspect-ratio: 1; bottom: -18%; left: -6%; background: rgba(0,0,0,.12); }
+  .art svg { position: relative; z-index: 1; width: 34%; max-width: 140px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); transition: transform .3s ease; }
+  a.game:hover .art svg { transform: scale(1.08) rotate(-4deg); }
+  .body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  .featured .body { padding: 2rem 2.2rem; justify-content: center; }
+  .game h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
+  .featured h2 { font-size: 2rem; }
+  .game p { margin: 0; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
+  .tag { font-size: .78rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--muted); }
+  .play { margin-top: auto; padding-top: .9rem; display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
+  .play .go { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; transition: transform .2s ease; }
+  a.game:hover .go { transform: translateX(4px); }
+  .soon { opacity: .72; }
+  .soon .play { color: var(--muted); font-weight: 700; }
+  .badge { position: absolute; top: 1rem; left: 1rem; z-index: 2; font-size: .78rem; font-weight: 800; padding: .3rem .7rem; border-radius: 999px; background: rgba(20,10,40,.55); backdrop-filter: blur(6px); color: #fff; }
+
+  .support {
+    display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
+    background: linear-gradient(120deg, rgba(255,122,89,.16), rgba(124,92,255,.16));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem 2.2rem; margin-bottom: 3rem;
+  }
+  .support h2 { margin: 0 0 .3rem; font-size: 1.5rem; }
+  .support p { margin: 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid #ffd2c4; outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .game.featured { grid-template-columns: 1fr; }
+    .featured .art { min-height: 0; aspect-ratio: 16 / 9; }
+    .featured .body { padding: 1.25rem 1.4rem 1.4rem; }
+    .featured h2 { font-size: 1.5rem; }
+    .grid { grid-template-columns: 1fr; }
+    .support { grid-template-columns: 1fr; }
+    .hero { padding-top: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./" aria-label="Venky's hub, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff7a59"/><path d="M20 22l12 22 12-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Venky's hub
+    </a>
+    <a class="btn btn-ghost" href="#games">All games</a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Free · No sign-up · Play in your browser</span>
+    <h1>Games to play <em>with your friends</em>, right now.</h1>
+    <p class="lead">Pick a game, share the room code, and you're playing in seconds. Works on phones and laptops.</p>
+    <ol class="steps">
+      <li><b>1.</b> Pick a game</li>
+      <li><b>2.</b> Share the room</li>
+      <li><b>3.</b> Play together</li>
+    </ol>
+  </section>
+
+  <main id="games" class="grid" aria-label="Games"></main>
+
+  <section class="support" id="support" hidden>
+    <div>
+      <h2>Enjoying the games?</h2>
+      <p>Everything here is free. A small tip keeps the servers running and new games coming.</p>
+    </div>
+    <a class="btn btn-main" id="support-link" href="#" target="_blank" rel="noopener">♥ Support the hub</a>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Venky's hub</span>
+    <span>Made for game nights with friends.</span>
+  </footer>
+</div>
+
+<script>
+  // Edit here: set url when a game goes live; an empty url shows "Coming soon".
+  const SUPPORT_URL = ""; // Ko-fi or Buy Me a Coffee link; the support box stays hidden until set
+  const GAMES = [
+    { name: "Treasure Hunt", url: "https://treasurehuntgame.online", featured: true,
+      text: "Team up, crack the clues and race other teams through 3D scenes. Built for big groups.",
+      tags: ["Teams", "30–100+ players", "3D"], c1: "#ff8a3d", c2: "#ff4f7b", icon: "map" },
+    { name: "Last Card", url: "",
+      text: "Match colours and numbers, play your action cards, and be the first to empty your hand.",
+      tags: ["Cards", "2–15 players"], c1: "#ff4f7b", c2: "#ffb03b", icon: "cards" },
+    { name: "Bingo", url: "",
+      text: "Classic bingo with friends. Mark your numbers and shout first.",
+      tags: ["Quick rounds", "Friend groups"], c1: "#2fbf9b", c2: "#3a8dff", icon: "grid" },
+    { name: "Name Place Animal Thing", url: "",
+      text: "One letter, a ticking clock. Fill every column before your friends do.",
+      tags: ["Words", "Any group size"], c1: "#7c5cff", c2: "#3ac7ff", icon: "pencil" },
+    { name: "Mafia", url: "",
+      text: "Find the mafia before they find you. Bluff, vote and survive the night.",
+      tags: ["Social deduction", "Friend groups"], c1: "#5b2a86", c2: "#d13a5a", icon: "mask" },
+  ];
+
+  const ICONS = {
+    map: '<path d="M8 14l14-6 20 6 14-6v42l-14 6-20-6-14 6z" fill="#fff"/><path d="M22 8v42M42 14v42" stroke="#0003" stroke-width="3"/><path d="M28 30l8 8m0-8l-8 8" stroke="#ff4f7b" stroke-width="4" stroke-linecap="round"/>',
+    cards: '<rect x="8" y="14" width="26" height="38" rx="5" fill="#fff" transform="rotate(-12 21 33)"/><rect x="28" y="10" width="26" height="38" rx="5" fill="#fff" transform="rotate(10 41 29)"/><circle cx="41" cy="29" r="7" fill="#ff4f7b" transform="rotate(10 41 29)"/>',
+    grid: '<rect x="8" y="8" width="48" height="48" rx="8" fill="#fff"/><g fill="#2fbf9b"><circle cx="20" cy="20" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="44" cy="44" r="5"/></g><g fill="#0002"><circle cx="44" cy="20" r="4"/><circle cx="20" cy="44" r="4"/><circle cx="32" cy="20" r="4"/><circle cx="44" cy="32" r="4"/></g>',
+    pencil: '<rect x="10" y="10" width="36" height="44" rx="6" fill="#fff"/><path d="M17 22h22M17 31h22M17 40h14" stroke="#0002" stroke-width="3" stroke-linecap="round"/><path d="M38 50l16-16 5 5-16 16-7 2z" fill="#ffd166"/>',
+    mask: '<path d="M8 22c8-6 40-6 48 0 0 18-10 30-24 30S8 40 8 22z" fill="#fff"/><path d="M18 28c3-3 8-3 10 1-3 3-7 3-10-1zm28 0c-3-3-8-3-10 1 3 3 7 3 10-1z" fill="#5b2a86"/><path d="M26 42c4 2 8 2 12 0" stroke="#d13a5a" stroke-width="3" stroke-linecap="round" fill="none"/>',
+  };
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("games").innerHTML = GAMES.map(g => {
+    const live = Boolean(g.url);
+    const tag = live ? `a href="${esc(g.url)}"` : `article aria-disabled="true"`;
+    const end = live ? "a" : "article";
+    return `<${tag} class="game${g.featured ? " featured" : ""}${live ? "" : " soon"}" style="--c1:${g.c1};--c2:${g.c2}">
+      <div class="art">${g.featured && live ? '<span class="badge">★ Most played</span>' : ""}
+        <svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[g.icon]}</svg></div>
+      <div class="body">
+        <h2>${esc(g.name)}</h2>
+        <p>${esc(g.text)}</p>
+        <div class="tags">${g.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="play">${live ? 'Play now <span class="go" aria-hidden="true">→</span>' : "Coming soon"}</div>
+      </div></${end}>`;
+  }).join("");
+
+  if (SUPPORT_URL) {
+    document.getElementById("support-link").href = SUPPORT_URL;
+    document.getElementById("support").hidden = false;
+  }
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
