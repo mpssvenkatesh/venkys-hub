@@ -55,7 +55,8 @@
   .eyebrow { font-size: 1.3rem; font-weight: 600; color: #ff8a5c; margin: 0 0 .4rem; }
   .feature h2 { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; margin: 0; }
   .feature .sub { font-size: clamp(1.2rem, 2.4vw, 1.75rem); color: var(--gray); font-weight: 500; margin: 1rem auto 1.8rem; max-width: 40rem; letter-spacing: -.015em; }
-  .stage { position: relative; height: clamp(320px, 55vw, 620px); margin-top: 3rem; display: grid; place-items: center; }
+  /* pointer-events: the orb overflows upward over the Play now buttons */
+  .stage { position: relative; height: clamp(320px, 55vw, 620px); margin-top: 3rem; display: grid; place-items: center; pointer-events: none; }
   .stage .orb { position: absolute; width: min(900px, 120vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,120,70,.55), rgba(255,79,123,.25) 45%, transparent 70%); }
   .stage .hero-art { position: relative; font-size: clamp(9rem, 26vw, 20rem); will-change: transform; filter: drop-shadow(0 40px 60px rgba(0,0,0,.6)); }
   .stats { display: flex; justify-content: center; gap: clamp(2rem, 8vw, 7rem); padding: 3rem 1.25rem 6rem; flex-wrap: wrap; }
