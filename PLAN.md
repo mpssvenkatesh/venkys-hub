@@ -6,7 +6,7 @@ Dec 15, 2026 · @Venky
 
 Bring all 5 games under one hub website, one Firebase account and one bill, and earn from hub ads, game portals and a support button.
 
-- **Hub name:** "Venky's hub" until the domain is bought. The domain is bought later; this plan uses `yourgames.com` as a placeholder.
+- **Hub name:** "Venky's hub" until the domain is bought. The domain is bought later; the hub domain is `squadplay.in`.
 - **Hub look:** a new style of its own, not Treasure Hunt's black and lime. English only.
 - **Treasure Hunt:** keeps its own domain, treasurehuntgame.online. The hub card sends players there, and the game gets a "More games" button back to the hub.
 - **Mafia:** uses your own copy, mafia-game-venky. Aditya has agreed to you earning from it. It goes on the hub and on CrazyGames.
@@ -24,10 +24,10 @@ Four of the five games move to Firebase; Treasure Hunt is already there.
 | Game | Repo | Players | Hosting now | Database now | In the hub | Firebase plan |
 | --- | --- | --- | --- | --- | --- | --- |
 | Treasure Hunt | treasure-hunt (test), treasure-hunt-live | \~30, up to 100+ | Firebase | Firebase (treasure-hunt-b0bc0) | treasurehuntgame.online (own domain) | Blaze (paid) |
-| Last Card | uno-multiplayer | 10–15 | GitHub Pages | Firebase, inside Bingo's project (bingo-friends-b52f6, path uno-rooms) | cards.yourgames.com | Spark (free), own project |
-| Bingo | bingo-friends | small friend groups | Vercel | Firebase (bingo-friends-b52f6) | bingo.yourgames.com | Spark (free) |
-| Name Place Animal Thing | name-place-animal-thing | friends, no player limit | Vercel | Firebase (name-place-animal-thing-9cba3) | npat.yourgames.com | Spark (free) |
-| Mafia | mafia-game-venky | friend groups | Cloudflare | Cloudflare D1 (SQL) | mafia.yourgames.com + CrazyGames | Spark (free) |
+| Last Card | uno-multiplayer | 10–15 | GitHub Pages | Firebase, inside Bingo's project (bingo-friends-b52f6, path uno-rooms) | cards.squadplay.in | Spark (free), own project |
+| Bingo | bingo-friends | small friend groups | Vercel | Firebase (bingo-friends-b52f6) | bingo.squadplay.in | Spark (free) |
+| Name Place Animal Thing | name-place-animal-thing | friends, no player limit | Vercel | Firebase (name-place-animal-thing-9cba3) | npat.squadplay.in | Spark (free) |
+| Mafia | mafia-game-venky | friend groups | Cloudflare | Cloudflare D1 (SQL) | mafia.squadplay.in + CrazyGames | Spark (free) |
 
 Last Card and Bingo share one Firebase project today, so they share its free limit of 100 players connected at once. Last Card moves to a project of its own. The older npat-frontend and npat-backend repos (April 2026) are an earlier version and stay out of the hub.
 
@@ -37,15 +37,15 @@ One new hub domain holds the homepage and four game subdomains; Treasure Hunt st
 
 | Address | What it shows | Where it is set up |
 | --- | --- | --- |
-| yourgames.com | Hub homepage: a card per game, support button, ads | Firebase Hosting, hub project |
-| bingo.yourgames.com | Bingo | Firebase Hosting, Bingo project |
-| cards.yourgames.com | Last Card | Firebase Hosting, Last Card project |
-| npat.yourgames.com | Name Place Animal Thing | Firebase Hosting, NPAT project |
-| mafia.yourgames.com | Mafia | Firebase Hosting, Mafia project |
+| squadplay.in | Hub homepage: a card per game, support button, ads | Firebase Hosting, hub project |
+| bingo.squadplay.in | Bingo | Firebase Hosting, Bingo project |
+| cards.squadplay.in | Last Card | Firebase Hosting, Last Card project |
+| npat.squadplay.in | Name Place Animal Thing | Firebase Hosting, NPAT project |
+| mafia.squadplay.in | Mafia | Firebase Hosting, Mafia project |
 | treasurehuntgame.online | Treasure Hunt (unchanged) | Firebase Hosting, existing live project |
 
 - The hub's Treasure Hunt card opens treasurehuntgame.online.
-- Every game gets a "More games" button back to yourgames.com.
+- Every game gets a "More games" button back to squadplay.in.
 - Old links (Vercel, GitHub Pages, Cloudflare) redirect to the new subdomains, then are switched off once friends use the new links.
 - Domain bought at one registrar (Spaceship, like treasurehuntgame.online) so both renewals are in one place.
 
@@ -68,7 +68,7 @@ Three income streams, all running at once: hub ads, portal revenue share, and a 
 
 | Stream | Where | How it pays | Rules |
 | --- | --- | --- | --- |
-| Hub ads | yourgames.com and treasurehuntgame.online | AdSense, including H5 Games Ads (by application) | One ad before and one after each game; none during play |
+| Hub ads | squadplay.in and treasurehuntgame.online | AdSense, including H5 Games Ads (by application) | One ad before and one after each game; none during play |
 | Game portals | CrazyGames first, then others | Share of ad revenue from players on the portal | Only the portal's own ad SDK; usually no links to your site |
 | Support button | Hub homepage and game end screens | Ko-fi or Buy Me a Coffee | Optional for players, nothing locked behind it |
 
@@ -113,22 +113,22 @@ Five phases, one game moved at a time; old links keep working until each new one
 **Phase 2 — Hub page live**
 
 - [ ] Build the hub homepage: a card per game, support button, ad spaces
-- [ ] Connect yourgames.com to Firebase Hosting
+- [ ] Connect squadplay.in to Firebase Hosting
 - [ ] Add About, Privacy and Contact pages (AdSense needs them)
 - [ ] Set up Ko-fi or Buy Me a Coffee and add the button
 
 **Phase 3 — Move the games**
 
-- [ ] Bingo: move hosting from Vercel to Firebase, connect bingo.yourgames.com
-- [ ] Last Card: move rooms out of Bingo's project into its own Firebase project, move hosting from GitHub Pages, connect cards.yourgames.com
-- [ ] Name Place Animal Thing: move hosting from Vercel to Firebase, connect npat.yourgames.com
-- [ ] Mafia: rewrite the database code from D1 to Firebase, deploy, connect mafia.yourgames.com
+- [ ] Bingo: move hosting from Vercel to Firebase, connect bingo.squadplay.in
+- [ ] Last Card: move rooms out of Bingo's project into its own Firebase project, move hosting from GitHub Pages, connect cards.squadplay.in
+- [ ] Name Place Animal Thing: move hosting from Vercel to Firebase, connect npat.squadplay.in
+- [ ] Mafia: rewrite the database code from D1 to Firebase, deploy, connect mafia.squadplay.in
 - [ ] Add a "More games" button to every game, Treasure Hunt included
 - [ ] Redirect old links, then switch off old hosting
 
 **Phase 4 — Hub ads**
 
-- [ ] Apply for AdSense on yourgames.com (Treasure Hunt's application is already in)
+- [ ] Apply for AdSense on squadplay.in (Treasure Hunt's application is already in)
 - [ ] Apply for H5 Games Ads
 - [ ] Add one ad before and one after each game
 
