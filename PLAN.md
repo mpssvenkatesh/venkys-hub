@@ -86,7 +86,7 @@ Three income streams, all running at once: hub ads, portal revenue share, and a 
 Items 1–4 must be done before Phase 1; the rest can follow.
 
 - [x] 1\. Check which Gmail owns bingo-friends-b52f6 and name-place-animal-thing-9cba3; add mpssvenkatesh2000@gmail.com as Owner if needed
-- [ ] 2\. Back up every database: Firebase Realtime Database → Export JSON (Bingo, Last Card, NPAT); `wrangler d1 export` for Mafia
+- [x] 2\. Back up every database: Firebase Realtime Database → Export JSON (Bingo, Last Card, NPAT); `wrangler d1 export` for Mafia (Firebase ones done 2026-12-21 to Desktop/firebase-backups; old Cloudflare D1 still needs `wrangler login`)
 - [ ] 3\. On both computers: Node.js LTS, Git, Python 3.10+, Firebase CLI (`npm install -g firebase-tools`); run `firebase login` once
 - [ ] 4\. Check the workplace network allows github.com, firebase.google.com and \*.firebaseio.com
 - [ ] 5\. Link a payment method to Treasure Hunt before 2027-02-18 and set a budget alert
@@ -134,7 +134,7 @@ Five phases, one game moved at a time; old links keep working until each new one
 
 **Phase 5 — First portal**
 
-- [ ] Add quick play (strangers matched into rooms) to Last Card
+- [x] Add quick play (strangers matched into rooms) to Last Card
 - [ ] Add the `platform` setting and the CrazyGames SDK build
 - [ ] Submit Last Card to CrazyGames
 - [ ] Review results, then decide on Bingo or Name Place Animal Thing next
