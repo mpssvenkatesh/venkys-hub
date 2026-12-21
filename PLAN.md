@@ -123,7 +123,7 @@ Five phases, one game moved at a time; old links keep working until each new one
 - [x] Last Card: move rooms out of Bingo's project into its own Firebase project, move hosting from GitHub Pages, connect cards.squadplay.in
 - [x] Name Place Animal Thing: move hosting from Vercel to Firebase, connect npat.squadplay.in
 - [x] Mafia: rewrite the database code from D1 to Firebase, deploy, connect mafia.squadplay.in
-- [ ] Add a "More games" button to every game, Treasure Hunt included (done for the 4 hub games; Treasure Hunt left)
+- [x] Add a "More games" button to every game, Treasure Hunt included
 - [ ] Redirect old links, then switch off old hosting
 
 **Phase 4 — Hub ads**
