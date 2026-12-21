@@ -156,16 +156,16 @@ const GAMES = [
   { name: "Treasure Hunt", url: "https://treasurehuntgame.online", featured: true, emoji: "🗺️",
     text: "Team up, crack the clues and race other teams through 3D scenes.",
     tags: ["Teams", "30–100+ players"], c1: "#ff8a3d", c2: "#ff4f7b" },
-  { name: "Last Card", url: "https://cards.squadplay.in", emoji: "🃏",
+  { name: "Last Card", guide: "/games/last-card", url: "https://cards.squadplay.in", emoji: "🃏",
     text: "Match colours and numbers and be the first to empty your hand.",
     tags: ["Cards", "2–15 players"], c1: "#ff4f7b", c2: "#ffb03b" },
-  { name: "Bingo", url: "https://bingo.squadplay.in", emoji: "🎯",
+  { name: "Bingo", guide: "/games/bingo", url: "https://bingo.squadplay.in", emoji: "🎯",
     text: "Classic bingo with friends. Mark your numbers and shout first.",
     tags: ["Quick rounds"], c1: "#14b89a", c2: "#3a8dff" },
-  { name: "Name Place Animal Thing", url: "https://npat.squadplay.in", emoji: "✏️",
+  { name: "Name Place Animal Thing", guide: "/games/name-place-animal-thing", url: "https://npat.squadplay.in", emoji: "✏️",
     text: "One letter, a ticking clock. Fill every column first.",
     tags: ["Words", "Any group"], c1: "#7c5cff", c2: "#3ac7ff" },
-  { name: "Mafia", url: "https://mafia.squadplay.in", emoji: "🎭",
+  { name: "Mafia", guide: "/games/mafia", url: "https://mafia.squadplay.in", emoji: "🎭",
     text: "Find the mafia before they find you. Bluff, vote, survive.",
     tags: ["Social deduction"], c1: "#6a2c9c", c2: "#e0405f" },
 ];
@@ -194,7 +194,7 @@ const SUPPORT_URL = "";
       <h3>${esc(g.name)}</h3>
       <p class="tagline">${esc(g.text)}</p>
       <div class="ctas">${g.url
-        ? `<a class="btn" href="${esc(g.url)}">Play</a><a class="more" href="${esc(g.url)}">Learn more</a>`
+        ? `<a class="btn" href="${esc(g.url)}">Play</a><a class="more" href="${esc(g.guide || g.url)}">How to play</a>`
         : `<span class="soon">Coming soon</span>`}</div>
       <div class="art" aria-hidden="true"><i>${g.emoji}</i></div>
     </article>`).join("");
