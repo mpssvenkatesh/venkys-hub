@@ -6,7 +6,7 @@ Dec 15, 2026 · @Venky
 
 Bring all 5 games under one hub website, one Firebase account and one bill, and earn from hub ads, game portals and a support button.
 
-- **Hub name:** "Venky's hub" until the domain is bought. The domain is bought later; the hub domain is `squadplay.in`.
+- **Hub name:** SquadPlay, at `squadplay.in` (bought 2026-12-21 on Spaceship).
 - **Hub look:** a new style of its own, not Treasure Hunt's black and lime. English only.
 - **Treasure Hunt:** keeps its own domain, treasurehuntgame.online. The hub card sends players there, and the game gets a "More games" button back to the hub.
 - **Mafia:** uses your own copy, mafia-game-venky. Aditya has agreed to you earning from it. It goes on the hub and on CrazyGames.
@@ -85,7 +85,7 @@ Three income streams, all running at once: hub ads, portal revenue share, and a 
 
 Items 1–4 must be done before Phase 1; the rest can follow.
 
-- [ ] 1\. Check which Gmail owns bingo-friends-b52f6 and name-place-animal-thing-9cba3; add mpssvenkatesh2000@gmail.com as Owner if needed
+- [x] 1\. Check which Gmail owns bingo-friends-b52f6 and name-place-animal-thing-9cba3; add mpssvenkatesh2000@gmail.com as Owner if needed
 - [ ] 2\. Back up every database: Firebase Realtime Database → Export JSON (Bingo, Last Card, NPAT); `wrangler d1 export` for Mafia
 - [ ] 3\. On both computers: Node.js LTS, Git, Python 3.10+, Firebase CLI (`npm install -g firebase-tools`); run `firebase login` once
 - [ ] 4\. Check the workplace network allows github.com, firebase.google.com and \*.firebaseio.com
@@ -105,25 +105,25 @@ Five phases, one game moved at a time; old links keep working until each new one
 
 - [ ] Link a payment method to Treasure Hunt before 2027-02-18
 - [ ] Set a budget alert in Google Cloud Billing
-- [ ] Bring the Bingo and Name Place Animal Thing Firebase projects under mpssvenkatesh2000@gmail.com (add it as Owner, then remove the old account)
-- [ ] Create the hub's Firebase project and the hub repo
-- [ ] Set up GitHub Actions auto-deploy to Firebase, one game first as a test
-- [ ] Buy the hub domain (later; check the renewal price)
+- [x] Bring the Bingo and Name Place Animal Thing Firebase projects under mpssvenkatesh2000@gmail.com (add it as Owner, then remove the old account)
+- [x] Create the hub's Firebase project and the hub repo
+- [x] Set up GitHub Actions auto-deploy to Firebase, one game first as a test
+- [x] Buy the hub domain (later; check the renewal price)
 
 **Phase 2 — Hub page live**
 
-- [ ] Build the hub homepage: a card per game, support button, ad spaces
-- [ ] Connect squadplay.in to Firebase Hosting
-- [ ] Add About, Privacy and Contact pages (AdSense needs them)
+- [x] Build the hub homepage: a card per game, support button, ad spaces
+- [x] Connect squadplay.in to Firebase Hosting
+- [x] Add About, Privacy and Contact pages (AdSense needs them)
 - [ ] Set up Ko-fi or Buy Me a Coffee and add the button
 
 **Phase 3 — Move the games**
 
-- [ ] Bingo: move hosting from Vercel to Firebase, connect bingo.squadplay.in
-- [ ] Last Card: move rooms out of Bingo's project into its own Firebase project, move hosting from GitHub Pages, connect cards.squadplay.in
-- [ ] Name Place Animal Thing: move hosting from Vercel to Firebase, connect npat.squadplay.in
-- [ ] Mafia: rewrite the database code from D1 to Firebase, deploy, connect mafia.squadplay.in
-- [ ] Add a "More games" button to every game, Treasure Hunt included
+- [x] Bingo: move hosting from Vercel to Firebase, connect bingo.squadplay.in
+- [x] Last Card: move rooms out of Bingo's project into its own Firebase project, move hosting from GitHub Pages, connect cards.squadplay.in
+- [x] Name Place Animal Thing: move hosting from Vercel to Firebase, connect npat.squadplay.in
+- [x] Mafia: rewrite the database code from D1 to Firebase, deploy, connect mafia.squadplay.in
+- [ ] Add a "More games" button to every game, Treasure Hunt included (done for the 4 hub games; Treasure Hunt left)
 - [ ] Redirect old links, then switch off old hosting
 
 **Phase 4 — Hub ads**
