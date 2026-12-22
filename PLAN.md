@@ -135,7 +135,7 @@ Five phases, one game moved at a time; old links keep working until each new one
 **Phase 5 — First portal**
 
 - [x] Add quick play (strangers matched into rooms) to Last Card
-- [ ] Add the `platform` setting and the CrazyGames SDK build
+- [x] Add the `platform` setting and the CrazyGames SDK build (Last Card; ads wait for Full Launch)
 - [ ] Submit Last Card to CrazyGames
 - [ ] Review results, then decide on Bingo or Name Place Animal Thing next
 
