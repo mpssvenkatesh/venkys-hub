@@ -25,3 +25,11 @@ footer div { max-width: 980px; margin: 0 auto; display: flex; justify-content: s
 footer a { color: var(--gray); margin-left: 1.2rem; }
 .cta { display: inline-block; background: #0071e3; color: #fff; border-radius: 980px; padding: .6rem 1.3rem; font-weight: 600; }
 .cta:hover { background: #0077ed; text-decoration: none; }
+.shots { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin: 2.4rem 0; }
+.shots figure { margin: 0; flex: 0 1 260px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid #424245; }
+figcaption { color: var(--gray); font-size: .85rem; margin-top: .6rem; text-align: center; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+th, td { text-align: left; padding: .55rem .8rem .55rem 0; border-bottom: 1px solid #424245; color: #d2d2d7; vertical-align: top; }
+th { color: var(--ink); }
