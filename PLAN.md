@@ -28,7 +28,7 @@ Four of the five games move to Firebase; Treasure Hunt is already there.
 | Bingo | bingo-friends | small friend groups | Vercel | Firebase (bingo-friends-b52f6) | bingo.squadplay.in | Spark (free) |
 | Name Place Animal Thing | name-place-animal-thing | friends, no player limit | Vercel | Firebase (name-place-animal-thing-9cba3) | npat.squadplay.in | Spark (free) |
 | Mafia | mafia-game-venky | friend groups | Cloudflare | Cloudflare D1 (SQL) | mafia.squadplay.in + CrazyGames | Spark (free) |
-| SHOW (added 2026-12-29) | show-game | 3–10 | Firebase | Firebase (show-squadplay) | show.squadplay.in | Spark (free) |
+| SHOW (added 2026-12-29) | show-game | 3–20 | Firebase | Firebase (show-squadplay) | show.squadplay.in | Spark (free) |
 
 Last Card and Bingo share one Firebase project today, so they share its free limit of 100 players connected at once. Last Card moves to a project of its own. The older npat-frontend and npat-backend repos (April 2026) are an earlier version and stay out of the hub.
 
