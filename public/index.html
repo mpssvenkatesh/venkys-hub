@@ -88,6 +88,8 @@
   .tile:hover .art i { transform: translateY(-10px) scale(1.06); }
   .tile:hover .art::before { opacity: .8; transform: scale(1.1); }
 
+  .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
   /* Reading sections */
   .read { max-width: 820px; margin: 0 auto; padding: 5rem 1.25rem 0; line-height: 1.6; }
   .read h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; margin: 0 0 1rem; }
@@ -190,23 +192,30 @@
       <div class="ctas"><a class="btn" href="https://mafia.squadplay.in" aria-label="Play Mafia">Play</a><a class="more" href="/games/mafia" aria-label="How to play Mafia">How to play</a></div>
       <div class="art" aria-hidden="true"><i>🎭</i></div>
     </article>
+    <article class="tile reveal" style="--c1:#d9a400">
+      <h3>SHOW</h3>
+      <p class="tagline">Pass the chits, collect four the same, and don't be the last to tap.</p>
+      <div class="ctas"><a class="btn" href="https://show.squadplay.in" aria-label="Play SHOW">Play</a><a class="more" href="/games/show" aria-label="How to play SHOW">How to play</a></div>
+      <div class="art" aria-hidden="true"><i>✋</i></div>
+    </article>
   </div>
 </section>
 
 <section class="read" id="choose">
   <h2>Which game fits your group?</h2>
-  <p>All five games are free and run in the browser on a phone, tablet or computer. They suit quite different evenings, though. Here is how they compare:</p>
+  <p>All six games are free and run in the browser on a phone, tablet or computer. They suit quite different evenings, though. Here is how they compare:</p>
   <div class="scroll"><table>
     <tr><th>Game</th><th>Players</th><th>What it's like</th><th>Pick it when</th></tr>
     <tr><td><a href="/games/last-card">Last Card</a></td><td>2 to 15, or 1 against bots</td><td>Fast card game, some luck, plenty of revenge</td><td>You want to start right now</td></tr>
     <tr><td><a href="/games/bingo">Bingo</a></td><td>2 to 15</td><td>Calm, with a race at the end</td><td>Not everyone plays games often</td></tr>
     <tr><td><a href="/games/name-place-animal-thing">Name Place Animal Thing</a></td><td>Any number</td><td>Quick thinking, then arguing over the answers</td><td>Your group likes words</td></tr>
     <tr><td><a href="/games/mafia">Mafia</a></td><td>5 to 25</td><td>Secret roles, bluffing and voting</td><td>Everyone is on a call or around a table</td></tr>
+    <tr><td><a href="/games/show">SHOW</a></td><td>3 to 10</td><td>Quick passing, then a race to tap</td><td>You want short rounds and a lot of shouting</td></tr>
     <tr><td><a href="https://treasurehuntgame.online">Treasure Hunt</a></td><td>1 to 15 teams, up to 90 players</td><td>Team race with quizzes, mini games and 3D scenes</td><td>You're hosting a party, class or office event</td></tr>
   </table></div>
 
   <h3>Just two or three of you</h3>
-  <p>Start with Last Card. With two players, a Skip or a Reverse gives you another turn, so rounds swing quickly. Bingo works well with three, because your turn to call comes around often.</p>
+  <p>Start with Last Card. With two players, a Skip or a Reverse gives you another turn, so rounds swing quickly. Bingo works well with three, because your turn to call comes around often. <a href="/games/show">SHOW</a> also starts at three, and nobody waits for a turn because everyone passes at once.</p>
   <h3>Five to ten friends on a call</h3>
   <p>This is the best size for Mafia: few enough that everyone gets to speak, and enough people to hide among. If nobody feels like lying tonight, play Name Place Animal Thing and let the group vote on doubtful answers.</p>
   <h3>Family, from children to grandparents</h3>
@@ -222,7 +231,7 @@
     <li><strong>Share the code.</strong> Send it to your group chat or read it out. Friends type it in on their own phones; nobody has to install anything.</li>
     <li><strong>Start when everyone is in.</strong> The host starts the game, and every screen stays in step.</li>
   </ol>
-  <p>If some of you are new to a game, open its guide first. Each one covers the full rules, an example round and strategy tips: <a href="/games/last-card">Last Card</a>, <a href="/games/bingo">Bingo</a>, <a href="/games/name-place-animal-thing">Name Place Animal Thing</a> and <a href="/games/mafia">Mafia</a>.</p>
+  <p>If some of you are new to a game, open its guide first. Each one covers the full rules, an example round and strategy tips: <a href="/games/last-card">Last Card</a>, <a href="/games/bingo">Bingo</a>, <a href="/games/name-place-animal-thing">Name Place Animal Thing</a>, <a href="/games/mafia">Mafia</a> and <a href="/games/show">SHOW</a>.</p>
 
   <h2>Common questions</h2>
   <h3>Is it really free?</h3>
@@ -232,7 +241,7 @@
   <h3>Can strangers join our room?</h3>
   <p>Only someone who has your room code can join, so share it with people you know. The one place you meet new people is Quick play in Last Card, and you choose that yourself.</p>
   <h3>Can we talk while we play?</h3>
-  <p>Last Card and Name Place Animal Thing have voice and text chat. Bingo has text chat, and Mafia has a text chat during the day. Voice connects players' browsers directly, so some office, school or mobile networks block it. If that happens, a normal group call works just as well.</p>
+  <p>Last Card and Name Place Animal Thing have voice and text chat. Bingo has text chat, and Mafia has a text chat during the day. SHOW has no chat, so play it together or on a group call. Voice connects players' browsers directly, so some office, school or mobile networks block it. If that happens, a normal group call works just as well.</p>
   <h3>Can I play on my own?</h3>
   <p>Last Card has a practice mode against 1 to 14 computer players.</p>
   <h3>Who makes SquadPlay?</h3>
